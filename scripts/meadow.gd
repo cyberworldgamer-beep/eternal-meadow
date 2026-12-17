@@ -27,3 +27,4 @@ func _ready():
 	add_child(land)
 	land.create_trimesh_collision()
 	add_child(DirectionalLight3D.new())
+	add_child(preload("res://systems/grass.gd").new())
