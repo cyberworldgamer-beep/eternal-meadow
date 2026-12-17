@@ -28,3 +28,4 @@ func _ready():
 	land.create_trimesh_collision()
 	add_child(preload("res://environment/day.gd").new())
 	add_child(preload("res://systems/grass.gd").new())
+	add_child(preload("res://systems/landmarks.gd").new())
