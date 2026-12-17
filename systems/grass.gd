@@ -5,9 +5,12 @@ var tiles = {}
 var quality = 1
 var last = Vector2i(999,999)
 var mat = ShaderMaterial.new()
+var history = PackedVector4Array()
+var elapsed = 0.0
 
 func _ready():
 	rng.seed = 871
+	history.resize(12)
 	mat.shader = preload("res://shaders/grass.gdshader")
 	for lod in 3:
 		var s = SurfaceTool.new()
@@ -51,6 +54,12 @@ func chunk(k):
 
 func _process(_dt):
 	var pos = get_parent().player.position
+	elapsed += _dt
+	if elapsed >= 0.095:
+		elapsed = 0.0
+		for i in range(11,0,-1):history[i] = history[i-1]
+	history[0] = Vector4(pos.x,pos.y,pos.z,1)
+	mat.set_shader_parameter("trail",history)
 	var center = Vector2i(floor(pos.x/8),floor(pos.z/8))
 	if last == center:return
 	last = center
