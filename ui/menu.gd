@@ -188,7 +188,7 @@ func play():
 
 func _input(e):
 	if pending>=0 and e is InputEventKey and e.pressed:
-		if e.keycode!=KEY_ESCAPE:
+		if e.keycode not in [KEY_ESCAPE,KEY_TAB,KEY_T]:
 			var other = player.bindings.find(e.physical_keycode)
 			if other>=0:
 				player.bind(other,player.bindings[pending])
@@ -198,13 +198,23 @@ func _input(e):
 		pending = -1
 		show_page(page)
 		get_viewport().set_input_as_handled()
-	elif e.is_action_pressed("ui_cancel") or e is InputEventJoypadButton and e.pressed and e.button_index==JOY_BUTTON_START:
+	elif (e.is_action_pressed("ui_cancel") and (panel.visible or e is InputEventKey)) or e is InputEventJoypadButton and e.pressed and e.button_index==JOY_BUTTON_START:
 		if not panel.visible or page!="": show_page("")
 		elif started:play()
 		get_viewport().set_input_as_handled()
 
 func _process(dt):
 	if panel.visible:return
+	if Input.is_physical_key_pressed(KEY_TAB) or Input.is_joy_button_pressed(0,JOY_BUTTON_RIGHT_SHOULDER):
+		var nearest = INF
+		for id in world.props.sites:
+			var delta = world.props.sites[id]-player.position
+			if id not in found and delta.length()<nearest:
+				nearest = delta.length()
+				var angle = rad_to_deg(atan2(delta.dot(player.basis.x),delta.dot(-player.basis.z)))
+				var heading = "Ahead" if abs(angle)<8 else ("Right" if angle>0 else "Left")
+				notice.text = "%s     ·     %d m     ·     %s  %d°" % [id,nearest,heading,abs(angle)]
+				notice.modulate.a = 1
 	notice.modulate.a = max(0,notice.modulate.a-dt*0.23)
 	for id in world.props.sites:
 		if id not in found and player.position.distance_to(world.props.sites[id])<5:

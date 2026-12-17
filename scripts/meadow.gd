@@ -13,22 +13,7 @@ func _ready():
 	noise.frequency = 0.026
 	noise.fractal_octaves = 3
 	player.position = Vector3(0,ground(0,6)+0.1,6)
-	var st = SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for z in range(-200,201):
-		for x in range(-200,201):
-			st.add_vertex(Vector3(x,ground(x,z),z))
-			if x<200 and z<200:
-				var i = (z+200)*401+x+200
-				for j in [0,1,401,1,402,401]: st.add_index(i+j)
-	st.generate_normals()
-	var land = MeshInstance3D.new()
-	land.mesh = st.commit()
-	var mat = StandardMaterial3D.new()
-	mat.albedo_color = Color("657832")
-	land.material_override = mat
-	add_child(land)
-	land.create_trimesh_collision()
+	add_child(preload("res://systems/terrain.gd").new())
 	day = preload("res://environment/day.gd").new()
 	add_child(day)
 	grass = preload("res://systems/grass.gd").new()

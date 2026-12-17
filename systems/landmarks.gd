@@ -31,8 +31,9 @@ func plank(p,size,angle=0.0,parent=self,color="895737"):
 	var node = MeshInstance3D.new()
 	node.mesh = BoxMesh.new()
 	node.mesh.size = size
-	var mat = StandardMaterial3D.new()
-	mat.albedo_color = Color(color)*rng.randf_range(0.75,1.12)
+	var mat = ShaderMaterial.new()
+	mat.shader = preload("res://materials/wood.gdshader")
+	mat.set_shader_parameter("base",Color(color)*rng.randf_range(0.75,1.12))
 	node.material_override = mat
 	node.position = p
 	node.rotation.z = angle
@@ -76,7 +77,7 @@ func _ready():
 		var center = Vector2(rng.randf_range(-187,187),rng.randf_range(-187,187))
 		for j in 6:
 			var v = center+Vector2(rng.randfn()*7,rng.randfn()*7)
-			if v.length()<29 or v.abs().max_axis_index() == 0 and abs(v.x)>195 or abs(v.y)>195: continue
+			if v.length()<29 or abs(v.x)>195 or abs(v.y)>195: continue
 			grow(spot(v.x,v.y),trees[i%2],distant,rng.randf_range(0.58,1.65))
 	for v in [Vector2(7,-7),Vector2(-13,-15),Vector2(-17,-18),Vector2(16,-28),Vector2(8,-38)]:
 		grow(spot(v.x,v.y),trees[0],distant,1.25)

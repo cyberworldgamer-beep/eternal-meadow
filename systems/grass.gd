@@ -44,6 +44,8 @@ func chunk(k):
 		var z = origin.z+p.z
 		p.y = get_parent().ground(x,z)
 		var h = (0.92+0.29*sin(x*0.8+cos(z))+0.18*sin(z*1.6))*rng.randf_range(0.6,1.24)
+		for hut in [Vector2(-8,-21),Vector2(-65,58)]:
+			if abs(x-hut.x)<2.35 and abs(z-hut.y)<2.35:h = 0.02
 		mm.set_instance_transform(i,Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3(1,h,1)),p))
 	var node = MultiMeshInstance3D.new()
 	node.multimesh = mm
