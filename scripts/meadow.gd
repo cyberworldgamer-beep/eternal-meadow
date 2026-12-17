@@ -26,5 +26,5 @@ func _ready():
 	land.material_override = mat
 	add_child(land)
 	land.create_trimesh_collision()
-	add_child(DirectionalLight3D.new())
+	add_child(preload("res://environment/day.gd").new())
 	add_child(preload("res://systems/grass.gd").new())
