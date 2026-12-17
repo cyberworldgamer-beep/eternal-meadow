@@ -57,7 +57,7 @@ func flowers(col):
 		var top = p+Vector3(r.randf()*0.18,r.randf_range(0.42,0.92),0)
 		branch(p-Vector3.UP*0.12,top,0.005,Color("748332"))
 		for j in 8:
-			var u = Vector3(0.078,0.024,0).rotated(Vector3.UP,j*TAU/8)
+			var u = Vector3(0.055,0.018,0).rotated(Vector3.UP,j*TAU/8)
 			var v = u.cross(Vector3.UP)*0.41
 			var n = Vector3.UP
 			tri(top,top+u-v,top+u+v,col,n)

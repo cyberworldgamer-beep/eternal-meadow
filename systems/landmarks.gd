@@ -74,7 +74,7 @@ func _ready():
 	var blooms = [builder.flowers(Color("fffbe6")),builder.flowers(Color("ae84ff")),builder.flowers(Color("ffb516")),builder.flowers(Color("ed4b26"))]
 	for i in 95:
 		var center = Vector2(rng.randf_range(-187,187),rng.randf_range(-187,187))
-		for j in 9:
+		for j in 6:
 			var v = center+Vector2(rng.randfn()*7,rng.randfn()*7)
 			if v.length()<29 or v.abs().max_axis_index() == 0 and abs(v.x)>195 or abs(v.y)>195: continue
 			grow(spot(v.x,v.y),trees[i%2],distant,rng.randf_range(0.58,1.65))
@@ -95,8 +95,8 @@ func _ready():
 		solid(rock.position,rock.scale*0.75)
 	for i in 480:
 		var center = Vector2(rng.randf_range(-183,183),rng.randf_range(-183,183))
-		if i<24: center = Vector2(rng.randf_range(-8,8),rng.randf_range(-10,6))
-		for j in 9:
+		if i<10: center = Vector2(rng.randf_range(-8,8),rng.randf_range(-10,6))
+		for j in 6:
 			var v = center+Vector2(rng.randfn()*2,rng.randfn()*2)
 			put(blooms[i%4],spot(v.x,v.y),rng.randf_range(0.7,1.27),32)
 	var p = spot(3.9,-4)

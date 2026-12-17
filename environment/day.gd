@@ -14,7 +14,7 @@ func _ready():
 	sky_mat.sun_angle_max = 13
 	sky_mat.sun_curve = 0.09
 	sky_mat.sky_curve = 0.19
-	env.fog_sky_affect = 0.28
+	env.fog_sky_affect = 0.22
 	env.volumetric_fog_sky_affect = 0.35
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
@@ -23,7 +23,7 @@ func _ready():
 	env.fog_density = 0.0025
 	env.fog_sun_scatter = 0.18
 	env.volumetric_fog_enabled = true
-	env.volumetric_fog_density = 0.003
+	env.volumetric_fog_density = 0.002
 	env.volumetric_fog_length = 65
 	env.volumetric_fog_anisotropy = 0.72
 	env.volumetric_fog_ambient_inject = 0.1
@@ -35,7 +35,7 @@ func _ready():
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 85
 	sun.light_angular_distance = 0.68
-	sun.light_volumetric_fog_energy = 0.28
+	sun.light_volumetric_fog_energy = 0.22
 	update_light()
 
 func _process(dt):
@@ -55,8 +55,8 @@ func update_light():
 	sky_mat.sky_horizon_color = horizon
 	sky_mat.ground_horizon_color = horizon
 	environment.ambient_light_color = Color("405782").lerp(Color("d4e4ff"),daylight)
-	environment.ambient_light_energy = 0.23+daylight*0.28
+	environment.ambient_light_energy = 0.23+daylight*0.22
 	environment.fog_light_color = horizon
-	sun.rotation = Vector3(-asin(abs(elevation)*0.92),0.38+cos(a)*0.82+(PI if hour<12 else 0.0),0)
+	sun.rotation = Vector3(-asin(abs(elevation)*0.92),PI+0.38+cos(a)*0.54+(PI if hour<12 else 0.0),0)
 	sun.light_color = Color("fff5dc").lerp(Color("ff974b"),gold) if elevation>0 else Color("8baaff")
-	sun.light_energy = smoothstep(0,0.25,abs(elevation))*(2.65 if elevation>0 else 0.14)
+	sun.light_energy = smoothstep(0,0.25,abs(elevation))*(1.94 if elevation>0 else 0.14)

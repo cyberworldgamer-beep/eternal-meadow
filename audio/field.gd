@@ -11,7 +11,7 @@ func source(id,spatial=false):
 	node.stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 	node.volume_db = -40
 	add_child(node)
-	node.play(randf()*14)
+	if AudioServer.get_driver_name() != "Dummy": node.play(randf()*14)
 	return node
 
 func _ready():

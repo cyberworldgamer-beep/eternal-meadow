@@ -1,6 +1,8 @@
 extends Node3D
 @onready var player = $Walker
 var day
+var grass
+var props
 var noise = FastNoiseLite.new()
 
 func ground(x,z):
@@ -29,6 +31,9 @@ func _ready():
 	land.create_trimesh_collision()
 	day = preload("res://environment/day.gd").new()
 	add_child(day)
-	add_child(preload("res://systems/grass.gd").new())
-	add_child(preload("res://systems/landmarks.gd").new())
+	grass = preload("res://systems/grass.gd").new()
+	add_child(grass)
+	props = preload("res://systems/landmarks.gd").new()
+	add_child(props)
 	add_child(preload("res://audio/field.gd").new())
+	add_child(preload("res://ui/menu.gd").new())
